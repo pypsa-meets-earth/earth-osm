@@ -54,8 +54,8 @@ def convert_pd_to_gdf(pd_df):
     lonlat_index = pd_df.columns.get_loc('lonlat')
     pd_df.insert(lonlat_index, "geometry", geometry_col)
     gdf = gpd.GeoDataFrame(pd_df, geometry='geometry')
-    gdf.drop(columns=['lonlat'], inplace=True)
-    pd_df.drop(columns=['geometry'], inplace=True)
+    gdf = gdf.drop(columns=['lonlat'])
+    del pd_df['geometry']
 
     return gdf
 
