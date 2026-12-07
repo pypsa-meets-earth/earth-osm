@@ -37,7 +37,7 @@ logger.setLevel(logging.INFO)
 def _rows_to_dataframe(row_iter):
     rows = list(row_iter)
     df_feature = pd.DataFrame(rows)
-    df_feature.dropna(axis=1, how="all", inplace=True)
+    df_feature = df_feature.dropna(axis=1, how="all")
     return df_feature
 
 

@@ -66,7 +66,7 @@ def get_wiki_features_df(key: str) -> pd.DataFrame:
     tags_df = pd.DataFrame(tags_list)
 
     # Sort values
-    tags_df.sort_values(by=['count_all'], ascending=False, inplace=True)
+    tags_df = tags_df.sort_values(by=['count_all'], ascending=False)
 
     # Add en_description column at position 2 and drop None
     tags_df['en_description'] = tags_df.apply(lambda row: row['wiki']['en']['description'] if 'wiki' in row and 'en' in row['wiki'] and 'description' in row['wiki']['en'] else None, axis=1)
@@ -75,7 +75,7 @@ def get_wiki_features_df(key: str) -> pd.DataFrame:
 
     # Drop unwanted columns
     drop_columns = ['in_wiki', 'wiki', 'count_all_fraction', 'count_nodes_fraction', 'count_ways_fraction', 'count_relations_fraction']
-    tags_df.drop(columns=drop_columns, inplace=True, errors='ignore')
+    tags_df = tags_df.drop(columns=drop_columns, errors='ignore')
 
     return tags_df
 

@@ -61,7 +61,7 @@ def geofabrik_legacy_backend(
     )
 
     df_feature = pd.DataFrame(rows)
-    df_feature.dropna(axis=1, how="all", inplace=True)
+    df_feature = df_feature.dropna(axis=1, how="all")
     return df_feature
 
 
@@ -118,7 +118,7 @@ def overpass_backend(
 ) -> LegacyPayload:
     rows = list(iter_overpass_rows(region, primary_name, feature_name, data_dir))
     df_feature = pd.DataFrame(rows)
-    df_feature.dropna(axis=1, how="all", inplace=True)
+    df_feature = df_feature.dropna(axis=1, how="all")
     return df_feature
 
 

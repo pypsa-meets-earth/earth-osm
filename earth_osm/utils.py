@@ -61,7 +61,7 @@ def tags_melt(df_exp, nan_threshold=0.75):
     # drop {} in other tags so that its nan
     df_exp['other_tags'] = df_exp['other_tags'].apply(lambda x: x if x != {} else None)
 
-    df_exp.drop(columns=high_nan_cols, inplace=True)
+    df_exp = df_exp.drop(columns=high_nan_cols)
     return df_exp
 
 
@@ -89,7 +89,7 @@ def columns_melt(df_exp, columns_to_move):
     for col in columns_to_move:
         if col in df_exp.columns:
             df_exp['other_tags'] = df_exp.apply(lambda x: concat_melt(x, col), axis=1)
-            df_exp.drop(columns=col, inplace=True)
+            df_exp = df_exp.drop(columns=col)
         else:
             logger.warning(f"Column '{col}' not found in dataframe.")
 
@@ -106,7 +106,7 @@ def tags_explode(df_melt):
     if df_melt['other_tags'].isnull().all():
         logger.debug("nothing to explode, other_tags is empty, returning df with dropped other_tags column")
         # drop other_tags column
-        df_melt.drop(columns=['other_tags'], inplace=True)
+        df_melt = df_melt.drop(columns=['other_tags'])
         return df_melt
 
     # convert stringified dicts to dict
@@ -118,6 +118,6 @@ def tags_explode(df_melt):
     df_exploded = df_melt.join(pd.json_normalize(df_melt['other_tags']))
 
     # drop the original other_tags column
-    df_exploded.drop(columns=['other_tags'], inplace=True)
+    df_exploded = df_exploded.drop(columns=['other_tags'])
 
     return df_exploded
