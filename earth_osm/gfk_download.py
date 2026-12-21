@@ -371,7 +371,7 @@ def get_historical_files_from_directory(
         html_content = response.text
 
         # Find all .osm.pbf files for this region that match historical pattern
-        pattern = rf'href="({re.escape(region_name)}-\d{{6}}\.osm\.pbf)"'
+        pattern = rf'href="(?:[^"]*/)?({re.escape(region_name)}-\d{{6}}\.osm\.pbf)"'
         matches = re.findall(pattern, html_content)
 
         historical_files = []
